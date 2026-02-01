@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { listOrders, OrderStatus, updateOrderStatus, AdminOrder } from '../lib/adminApi';
-import { Clock, MapPin, Phone, User, Hash, CreditCard } from 'lucide-react';
+import { Clock, MapPin, Phone, User, Hash, CreditCard, ShoppingBag } from 'lucide-react';
 
 const STATUSES: OrderStatus[] = ['NEW', 'ACCEPTED', 'COOKING', 'READY', 'COMPLETED', 'CANCELED'];
 

@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { createMenuItem, deleteMenuItem, listMenuAdmin, updateMenuItem, AdminMenuItem } from '../lib/adminApi';
 import { Plus, Trash2, Search, Filter, Image as ImageIcon, Save } from 'lucide-react';
+import AddItemModal from '../components/AddItemModal';
 
 export default function MenuManagementPage() {
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<AdminMenuItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   async function refresh() {
     setLoading(true);
@@ -33,18 +35,7 @@ export default function MenuManagementPage() {
           <p className="text-gray-500 mt-1">إضافة وتعديل وحذف عناصر المنيو</p>
         </div>
         <button
-          onClick={async () => {
-            const created = await createMenuItem({
-              name: 'عنصر جديد',
-              description: '',
-              category: 'pizza',
-              price: 0,
-              image_url: '',
-              is_active: true,
-              is_available: true,
-            });
-            setItems((prev) => [created, ...prev]);
-          }}
+          onClick={() => setIsModalOpen(true)}
           className="bg-brand-600 text-white px-8 py-3 rounded-2xl font-black hover:bg-brand-700 shadow-lg shadow-brand-100 transition-all active:scale-95 flex items-center justify-center gap-2"
         >
           <Plus className="w-5 h-5" />
@@ -170,6 +161,15 @@ export default function MenuManagementPage() {
           ))}
         </div>
       )}
+
+      <AddItemModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={async (item) => {
+          const created = await createMenuItem(item);
+          setItems((prev) => [created, ...prev]);
+        }}
+      />
     </div>
   );
 }
