@@ -1,4 +1,4 @@
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 async function request(path: string, init: RequestInit = {}) {
   const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -97,6 +97,6 @@ export function updateOrderStatus(id: number, status: OrderStatus): Promise<Admi
 }
 
 export function kitchenWsUrl(): string {
-  const base = API_BASE_URL.replace('https://', 'wss://').replace('http://', 'ws://');
-  return `${base}/ws/kitchen`;
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${protocol}//${window.location.host}/ws/kitchen`;
 }

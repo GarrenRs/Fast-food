@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from sqlalchemy.orm import Session as DbSession
 
@@ -70,3 +74,19 @@ async def ws_kitchen(ws: WebSocket):
             await ws.receive_text()
     except WebSocketDisconnect:
         await hub.disconnect(ws)
+
+
+STATIC_DIR = Path(__file__).resolve().parents[2] / "dist"
+if STATIC_DIR.exists():
+    from fastapi.responses import FileResponse
+
+    app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        file_path = STATIC_DIR / full_path
+        if file_path.is_file():
+            return FileResponse(file_path)
+        if full_path.startswith("admin"):
+            return FileResponse(STATIC_DIR / "admin.html")
+        return FileResponse(STATIC_DIR / "index.html")

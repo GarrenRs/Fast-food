@@ -15,9 +15,9 @@ const Layout: React.FC<LayoutProps> = ({ children, showBack = false, title, hide
   const { totalItems } = useOrder();
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col max-w-md mx-auto shadow-2xl overflow-hidden relative border-x border-gray-100">
+    <div className="min-h-screen bg-gray-50 flex flex-col w-full max-w-5xl mx-auto shadow-2xl overflow-hidden relative sm:border-x border-gray-100">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-30 shadow-sm px-4 h-16 flex items-center justify-between">
+      <header className="bg-white sticky top-0 z-30 shadow-sm px-4 md:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {showBack && (
             <button 
